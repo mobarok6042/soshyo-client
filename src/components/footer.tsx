@@ -26,7 +26,7 @@ export function Footer() {
     <footer className="mt-auto bg-neutral text-neutral-content">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-4">
-          <Logo />
+          <Logo tone="light" />
           <p>The harvest, straight from the farmer who grew it.</p>
           <ul className="flex gap-2">
             {SOCIALS.map(({ label, href, path }) => (

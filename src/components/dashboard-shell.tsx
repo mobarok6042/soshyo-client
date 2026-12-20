@@ -54,8 +54,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col bg-neutral p-3 text-neutral-content transition-[translate,width] lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:translate-x-0 ${isOpen ? "" : "max-lg:invisible max-lg:-translate-x-full"} ${isCollapsed ? "lg:w-[4.5rem]" : ""}`}
       >
-        <div className={`mb-5 px-2 pt-2 ${isCollapsed ? "lg:w-8 lg:overflow-hidden lg:whitespace-nowrap" : ""}`}>
-          <Logo />
+        <div className={`mb-5 px-2 pt-2 ${isCollapsed ? "lg:w-[46px] lg:overflow-hidden" : ""}`}>
+          <Logo tone="light" />
         </div>
         <nav aria-label="Dashboard" className="flex-1 overflow-y-auto">
           <ul className="space-y-1">
