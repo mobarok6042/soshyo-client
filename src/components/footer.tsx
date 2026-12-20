@@ -47,6 +47,8 @@ export function Footer() {
             <li><Link href="/assistant" className="hover:underline">AI Assistant</Link></li>
             <li><Link href="/about" className="hover:underline">How it works</Link></li>
             <li><Link href="/register" className="hover:underline">Sell your harvest</Link></li>
+            <li><Link href="/privacy" className="hover:underline">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:underline">Terms of Service</Link></li>
           </ul>
         </nav>
         <nav aria-label="Crop categories">
