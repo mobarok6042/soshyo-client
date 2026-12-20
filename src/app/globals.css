@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "soshyo";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f7ef;
+  --color-base-300: #dde7d6;
+  --color-base-content: #17291e;
+  --color-primary: #1c5a3a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f4a51c;
+  --color-secondary-content: #2b1a00;
+  --color-accent: #d9ecc8;
+  --color-accent-content: #17402a;
+  --color-neutral: #123524;
+  --color-neutral-content: #eef5e8;
+  --color-info: #1f6f9c;
+  --color-info-content: #ffffff;
+  --color-success: #2c7d43;
+  --color-success-content: #ffffff;
+  --color-warning: #f4a51c;
+  --color-warning-content: #2b1a00;
+  --color-error: #b5341f;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --border: 1px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility section {
+  @apply mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:py-20;
+}
+
+@utility section-title {
+  @apply font-display text-3xl font-bold sm:text-4xl;
+}
+
+@utility form-error {
+  @apply mt-1 text-sm text-error;
 }
