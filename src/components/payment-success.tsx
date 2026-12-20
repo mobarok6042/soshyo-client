@@ -5,9 +5,11 @@ import { CircleCheck, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { formatDate, formatKg, formatMoney } from "@/lib/format";
 import type { Order } from "@/lib/types";
+import { InvoiceButton } from "./invoice-button";
 import { EmptyState, ErrorState, PageLoader } from "./states";
 
 export function PaymentSuccess() {
@@ -23,6 +25,13 @@ export function PaymentSuccess() {
     // The kg left has changed, so the lists must be read again.
     void queryClient.invalidateQueries({ queryKey: ["batches"] });
   }, [queryClient]);
+
+  const paymentStatus = order?.paymentStatus;
+  useEffect(() => {
+    // The fixed id stops a second toast when the page renders again.
+    if (paymentStatus === "paid") toast.success("Payment confirmed", { id: "payment" });
+    if (paymentStatus === "refund_pending") toast.error("Sold out, refund pending", { id: "payment" });
+  }, [paymentStatus]);
 
   if (!tranId) {
     return (
@@ -70,9 +79,12 @@ export function PaymentSuccess() {
           </div>
         ))}
       </dl>
-      <Link href="/dashboard/user/orders" className="btn btn-primary w-full">
-        My Orders
-      </Link>
+      <div className="grid gap-3">
+        <Link href="/dashboard/user/orders" className="btn btn-primary w-full">
+          My Orders
+        </Link>
+        {isPaid && <InvoiceButton order={order} className="w-full" />}
+      </div>
     </div>
   );
 }

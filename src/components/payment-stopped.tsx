@@ -3,11 +3,18 @@
 import { CircleX } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
 export function PaymentStopped({ title }: { title: string }) {
   const params = useSearchParams();
   const batch = params.get("batch");
   const isUnconfirmed = params.get("reason") === "unconfirmed";
+
+  useEffect(() => {
+    toast.error(isUnconfirmed ? "Payment not confirmed" : title, { id: "payment" });
+  }, [isUnconfirmed, title]);
+
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-box border border-base-300 bg-base-100 p-8 text-center">
       <CircleX className="size-12 text-error" aria-hidden />
