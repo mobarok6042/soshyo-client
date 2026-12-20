@@ -2,7 +2,7 @@
 
 Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reserve mangoes, rice, honey and more from verified farmer groups before the harvest is picked, so the farmer gets a fair price and the buyer knows where the food comes from.
 
-- Live site: (added after deployment)
+- Live site: https://soshyo-client.vercel.app
 - Server code: https://github.com/mobarok6042/soshyo-server
 
 ## Demo accounts
