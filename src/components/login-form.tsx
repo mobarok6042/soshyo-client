@@ -12,6 +12,7 @@ type Values = { email: string; password: string };
 
 export function LoginForm() {
   const params = useSearchParams();
+  const error = params.get("error");
   const {
     register,
     handleSubmit,
@@ -26,9 +27,11 @@ export function LoginForm() {
 
   return (
     <>
-      {params.get("error") && (
+      {error && (
         <p role="alert" className="mb-4 rounded-field bg-error/10 p-3 text-error">
-          Google login did not finish. Please try again.
+          {error === "account_not_linked"
+            ? "You already have an account with this email. Log in with your password, then choose Connect Google on your Profile page."
+            : "Google login did not finish. Please try again."}
         </p>
       )}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

@@ -15,7 +15,7 @@ export function GoogleButton() {
     const { error } = await signIn.social({
       provider: "google",
       callbackURL: next ?? "/dashboard",
-      errorCallbackURL: "/login?error=google",
+      errorCallbackURL: "/login",
     });
     if (error) {
       setPending(false);

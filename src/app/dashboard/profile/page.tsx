@@ -1,10 +1,12 @@
 "use client";
 
+import { Suspense } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/badges";
 import { PageHeader } from "@/components/dashboard-ui";
 import { Field } from "@/components/field";
+import { GoogleConnection } from "@/components/google-connection";
 import { ImageField } from "@/components/image-field";
 import { Avatar } from "@/components/photo";
 import { clearToken } from "@/lib/api";
@@ -33,6 +35,9 @@ export default function ProfilePage() {
           </div>
         </div>
         <ProfileForm key={user.id} user={user} />
+        <Suspense>
+          <GoogleConnection userId={user.id} />
+        </Suspense>
       </div>
     </>
   );
