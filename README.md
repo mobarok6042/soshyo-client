@@ -1,7 +1,42 @@
 # Soshyo (client)
 
-Farm-to-home harvest pre-order platform. Next.js, Tailwind CSS and BetterAuth.
+Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reserve mangoes, rice, honey and more from verified farmer groups before the harvest is picked, so the farmer gets a fair price and the buyer knows where the food comes from.
 
-1. Copy `.env.example` to `.env.local` and fill it in.
-2. Start `soshyo-server` first.
-3. `npm install`, then `npm run dev`, and open http://localhost:3000.
+- Live site: (added after deployment)
+- Server code: https://github.com/mobarok6042/soshyo-server
+
+## Demo accounts
+
+| Role | Email |
+| --- | --- |
+| Admin | `admin@soshyo.test` |
+| Operator (verified) | `operator@soshyo.test` |
+| User | `user@soshyo.test` |
+
+## Features
+
+- Email and Google login, with three roles: User, Operator and Admin.
+- Search, filters, sorting and pagination on the harvest page, all done on the server and kept in the URL.
+- Pre-orders by the kilo with a live price summary, paid through the SSLCommerz sandbox.
+- Dashboards for buyers (orders, payments), operators (batches, buyers, status updates) and admins (crops, users, transactions, revenue chart).
+- A season calendar that shows which crop is harvested in which month.
+
+### AI features (Google Gemini)
+
+- **Harvest Assistant** (`/assistant`, for buyers): answers questions in English or Bangla and recommends batches that are open right now, with links.
+- **Description writer** (Add a Batch, for operators): turns a title and a few keywords into a product description.
+
+## Built with
+
+Next.js, React, TypeScript, Tailwind CSS, daisyUI, BetterAuth, TanStack Query, React Hook Form, Motion, Recharts, Sonner and Lucide icons.
+
+## Run it
+
+1. Start [soshyo-server](https://github.com/mobarok6042/soshyo-server) first.
+2. `npm install`
+3. Copy `.env.example` to `.env.local`.
+4. `npm run dev` and open http://localhost:3000.
+
+## Photos
+
+The photos come from Wikimedia Commons under Creative Commons licenses. The credits are on the About page.
