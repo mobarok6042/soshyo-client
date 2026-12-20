@@ -19,6 +19,8 @@ Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reser
 - Search, filters, sorting and pagination on the harvest page, all done on the server and kept in the URL.
 - Pre-orders by the kilo with a live price summary, paid through the SSLCommerz sandbox.
 - Dashboards for buyers (orders, payments), operators (batches, buyers, status updates) and admins (crops, users, transactions, revenue chart).
+- Ratings and reviews for delivered orders, with each farm's average on its batch cards.
+- PDF invoices for paid orders.
 - A season calendar that shows which crop is harvested in which month.
 
 ### AI features (Google Gemini)
@@ -28,7 +30,7 @@ Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reser
 
 ## Built with
 
-Next.js, React, TypeScript, Tailwind CSS, daisyUI, BetterAuth, TanStack Query, React Hook Form, Motion, Recharts, Sonner and Lucide icons.
+Next.js, React, TypeScript, Tailwind CSS, daisyUI, BetterAuth, TanStack Query, React Hook Form, Motion, Recharts, jsPDF, Sonner and Lucide icons.
 
 ## Run it
 

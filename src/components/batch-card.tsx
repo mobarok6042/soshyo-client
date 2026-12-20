@@ -6,6 +6,7 @@ import Link from "next/link";
 import { closedReason, formatDate, formatKg, formatMoney } from "@/lib/format";
 import type { Batch } from "@/lib/types";
 import { Photo } from "./photo";
+import { FarmScore } from "./rating";
 
 export function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }) {
   const closed = closedReason(batch);
@@ -35,6 +36,7 @@ export function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }
           <li className="flex items-center gap-2">
             <Tractor className="size-4 shrink-0 text-primary" aria-hidden />
             <span className="truncate">{batch.farmName}</span>
+            <FarmScore rating={batch.farmRating} />
           </li>
           <li className="flex items-center gap-2">
             <MapPin className="size-4 shrink-0 text-primary" aria-hidden /> {batch.district}

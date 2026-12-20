@@ -24,6 +24,7 @@ const SECTIONS = [
     title: "Who can see it",
     body: [
       "The farmer group you order from sees your name, phone number and delivery address for that order.",
+      "If you review a delivered order, your first name, rating and review are public.",
       "Soshyo admins can see accounts and payment records.",
       "SSLCommerz receives the contact and order details needed to take a payment.",
       "Messages to the AI assistant are processed by Google Gemini, so please do not share private details there.",

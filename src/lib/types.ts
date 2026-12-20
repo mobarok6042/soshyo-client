@@ -10,6 +10,9 @@ export type Crop = {
   isActive: boolean;
 };
 
+export type FarmRating = { average: number; count: number };
+export type Review = { _id: string; buyer: string; batchTitle: string; rating: number; review?: string; reviewedAt: string };
+
 export type BatchStatus = "open" | "dispatched" | "delivered" | "cancelled";
 export type Batch = {
   _id: string;
@@ -31,7 +34,9 @@ export type Batch = {
   operatorEmail: string;
   farmName: string;
   createdAt: string;
+  farmRating?: FarmRating;
 };
+export type BatchWithReviews = Batch & { reviews: Review[] };
 export type BatchPage = { batches: Batch[]; total: number; page: number; totalPages: number };
 
 export type OrderStatus = "pending" | "confirmed" | "dispatched" | "delivered" | "failed" | "cancelled";
@@ -55,6 +60,8 @@ export type Order = {
   status: OrderStatus;
   paymentStatus: "unpaid" | "paid" | "refund_pending";
   tranId: string;
+  rating?: number;
+  review?: string;
   createdAt: string;
 };
 

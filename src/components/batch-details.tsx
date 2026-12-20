@@ -4,16 +4,17 @@ import { useQuery } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
 import { formatDate, formatKg, formatMoney } from "@/lib/format";
-import type { Batch } from "@/lib/types";
+import type { BatchWithReviews } from "@/lib/types";
 import { StatusBadge } from "./badges";
 import { OrderPanel } from "./order-panel";
 import { Photo } from "./photo";
+import { FarmScore, Stars } from "./rating";
 import { ErrorState, PageLoader } from "./states";
 
 export function BatchDetails({ id }: { id: string }) {
   const { data: batch, error, refetch } = useQuery({
     queryKey: ["batch", id],
-    queryFn: () => api<Batch>(`/batches/${encodeURIComponent(id)}`, { isPublic: true }),
+    queryFn: () => api<BatchWithReviews>(`/batches/${encodeURIComponent(id)}`, { isPublic: true }),
   });
 
   if (error instanceof ApiError && error.status === 404) notFound();
@@ -44,8 +45,24 @@ export function BatchDetails({ id }: { id: string }) {
         <p className="mt-3 max-w-prose whitespace-pre-line text-lg leading-relaxed">{batch.description}</p>
         <h2 className="mt-8 text-2xl font-semibold">Who grows it</h2>
         <p className="mt-3 text-lg">
-          <strong>{batch.farmName}</strong>, run by {batch.operatorName} in {batch.district}.
+          <strong>{batch.farmName}</strong>, run by {batch.operatorName} in {batch.district}. <FarmScore rating={batch.farmRating} />
         </p>
+        {batch.reviews.length > 0 && (
+          <>
+            <h2 className="mt-8 text-2xl font-semibold">What buyers say about this farm</h2>
+            <ul className="mt-3 divide-y divide-base-300">
+              {batch.reviews.map((review) => (
+                <li key={review._id} className="py-4">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <Stars value={review.rating} /> <strong>{review.buyer}</strong> <span className="text-sm">{formatDate(review.reviewedAt)}</span>
+                  </p>
+                  {review.review && <p className="mt-1.5 break-words">{review.review}</p>}
+                  <p className="mt-1 text-sm">Ordered: {review.batchTitle}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
       <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
         <div>
