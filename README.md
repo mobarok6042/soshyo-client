@@ -29,7 +29,7 @@ Operator and User password: `Soshyo-9072e682ce51`
 
 ### AI features (Google Gemini)
 
-- **Harvest Assistant** (`/assistant`, for buyers): answers questions in English or Bangla and recommends batches that are open right now, with links.
+- **Harvest Assistant** (`/assistant`, for buyers): answers farming questions in English or Bangla (growing, fertilizer, life cycles, pests, storage) and recommends batches that are open right now, with links.
 - **Description writer** (Add a Batch, for operators): turns a title and a few keywords into a product description.
 
 ## Built with

@@ -11,9 +11,9 @@ import { PageLoader } from "./states";
 type Message = { role: "user" | "model"; text: string };
 
 const IDEAS = [
-  "I need 10 kg of good mango in Dhaka. What do you suggest?",
   "Which harvest is coming soonest?",
-  "How do I store fresh lychees?",
+  "How much fertilizer does Boro rice need per bigha?",
+  "Explain the life cycle of a mango tree",
   "সবচেয়ে কম দামের চাল কোনটা?",
 ];
 
@@ -75,7 +75,7 @@ export function AssistantChat() {
         {messages.length === 0 && (
           <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
             <Sparkles className="size-9 text-primary" aria-hidden />
-            <p className="text-lg">Tell me what you want to eat, how much, and where you live.</p>
+            <p className="text-lg">Ask about growing a crop, or tell me what you want to buy.</p>
             <div className="flex max-w-xl flex-wrap justify-center gap-2">
               {IDEAS.map((idea) => (
                 <button key={idea} type="button" className="btn btn-sm h-auto py-2 font-normal" onClick={() => send(idea)}>
@@ -95,7 +95,7 @@ export function AssistantChat() {
         ))}
         {ask.isPending && (
           <div className="flex w-fit items-center gap-2 rounded-box border border-base-300 bg-base-100 px-4 py-3">
-            <span className="loading loading-dots loading-sm" /> Checking the open harvests
+            <span className="loading loading-dots loading-sm" /> Preparing an answer
           </div>
         )}
         {ask.isError && (
@@ -118,7 +118,7 @@ export function AssistantChat() {
         <input
           className="input w-full"
           aria-label="Your question"
-          placeholder="Ask about a harvest, in English or Bangla"
+          placeholder="Ask about a crop or a harvest, in English or Bangla"
           maxLength={1000}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
