@@ -1,4 +1,5 @@
 import { authClient } from "./auth-client";
+import { optimizeImage } from "./optimize-image";
 
 export class ApiError extends Error {
   constructor(
@@ -47,8 +48,9 @@ export async function api<T>(path: string, { method = "GET", body, isPublic }: O
   return data as T;
 }
 
-/** Sends a photo to Cloudinary with a signature from our server, and returns its address. */
-export async function uploadImage(file: File): Promise<string> {
+/** Shrinks a photo, sends it to Cloudinary with a signature from our server, and returns its address. */
+export async function uploadImage(original: File): Promise<string> {
+  const file = await optimizeImage(original);
   const { url, fields } = await api<{ url: string; fields: Record<string, string> }>("/uploads/signature", {
     method: "POST",
   });

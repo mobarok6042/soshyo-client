@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { errorMessage, uploadImage } from "@/lib/api";
 import { Photo } from "./photo";
 
-const MAX_BYTES = 5 * 1024 * 1024;
+// Photos are made smaller before the upload, so this only stops files a phone could not open.
+const MAX_BYTES = 40 * 1024 * 1024;
 
 /** Upload a photo or paste its link. Either way the form stores a web address. */
 export function ImageField({ value, onChange, error }: { value: string; onChange: (url: string) => void; error?: string }) {
@@ -16,7 +17,7 @@ export function ImageField({ value, onChange, error }: { value: string; onChange
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > MAX_BYTES) return void toast.error("Choose a photo smaller than 5 MB.");
+    if (file.size > MAX_BYTES) return void toast.error("Choose a photo smaller than 40 MB.");
     setUploading(true);
     try {
       onChange(await uploadImage(file));
