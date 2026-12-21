@@ -6,13 +6,14 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { api, errorMessage } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
-import { DISTRICTS } from "@/lib/constants";
+import { CROP_TYPES, DISTRICTS } from "@/lib/constants";
 import type { Batch, Crop } from "@/lib/types";
 import { Field } from "./field";
 import { ImageField } from "./image-field";
 
 type Values = {
-  cropId: string;
+  category: string;
+  cropName: string;
   title: string;
   description: string;
   image: string;
@@ -44,17 +45,17 @@ export function BatchForm({ batch, onSaved }: Props) {
   } = useForm<Values>({
     defaultValues: batch
       ? { ...batch, harvestDate: batch.harvestDate.slice(0, 10) }
-      : { cropId: "", image: "", district: session?.user.district ?? "", deliveryCharge: 0 },
+      : { category: "", cropName: "", image: "", district: session?.user.district ?? "", deliveryCharge: 0 },
   });
   const soldKg = batch ? batch.totalKg - batch.availableKg : 0;
 
   const write = useMutation({
     mutationFn: () => {
-      const { cropId, district, description, title } = getValues();
-      const cropName = batch?.cropName ?? crops?.find((crop) => crop._id === cropId)?.name;
+      const { district, description, title } = getValues();
+      const cropName = getValues("cropName").trim();
       const keywords = [title, description].filter(Boolean).join(". ").slice(0, 300);
       if (!cropName || !district || keywords.length < 3) {
-        throw new Error("Choose the crop and district, and write a title or a few keywords first.");
+        throw new Error("Enter the crop name and district, and write a title or a few keywords first.");
       }
       return api<{ description: string }>("/ai/describe", { method: "POST", body: { cropName, district, keywords } });
     },
@@ -66,11 +67,11 @@ export function BatchForm({ batch, onSaved }: Props) {
   });
 
   async function onSubmit(values: Values) {
-    const { cropId, title, description, image, district, harvestDate, totalKg, pricePerKg, minOrderKg, deliveryCharge } = values;
+    const { category, cropName, title, description, image, district, harvestDate, totalKg, pricePerKg, minOrderKg, deliveryCharge } = values;
     const details = { title, description, image, district, harvestDate, totalKg, pricePerKg, minOrderKg, deliveryCharge };
     try {
       if (batch) await api(`/batches/${batch._id}`, { method: "PATCH", body: details });
-      else await api("/batches", { method: "POST", body: { ...details, cropId } });
+      else await api("/batches", { method: "POST", body: { ...details, category, cropName } });
       toast.success(batch ? "Batch updated" : "Batch is open for pre-orders");
       onSaved();
     } catch (error) {
@@ -85,18 +86,38 @@ export function BatchForm({ batch, onSaved }: Props) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         {batch ? (
-          <Field label="Crop">
-            <input className="input w-full" value={batch.cropName} readOnly disabled />
-          </Field>
+          <>
+            <Field label="Crop">
+              <input className="input w-full" value={batch.category} readOnly disabled />
+            </Field>
+            <Field label="Crop name">
+              <input className="input w-full" value={batch.cropName} readOnly disabled />
+            </Field>
+          </>
         ) : (
-          <Field label="Crop" error={errors.cropId?.message}>
-            <select className="select w-full" {...register("cropId", { required: "Choose a crop" })}>
-              <option value="" disabled>{crops ? "Choose" : "Loading crops"}</option>
-              {crops?.map((crop) => (
-                <option key={crop._id} value={crop._id}>{crop.name}</option>
-              ))}
-            </select>
-          </Field>
+          <>
+            <Field label="Crop" error={errors.category?.message}>
+              <select className="select w-full" {...register("category", { required: "Choose a crop" })}>
+                <option value="" disabled>Choose</option>
+                {CROP_TYPES.map((type) => (
+                  <option key={type}>{type}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Crop name" error={errors.cropName?.message}>
+              <input
+                className="input w-full"
+                placeholder="Himsagar Mango"
+                list="known-crops"
+                maxLength={60}
+                autoComplete="off"
+                {...register("cropName", { validate: (v) => v.trim().length >= 2 || "Enter the crop name" })}
+              />
+            </Field>
+            <datalist id="known-crops">
+              {crops?.map((crop) => <option key={crop._id} value={crop.name} />)}
+            </datalist>
+          </>
         )}
         <Field label="District" error={errors.district?.message}>
           <select className="select w-full" {...register("district", { required: "Choose a district" })}>

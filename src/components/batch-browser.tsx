@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { api } from "@/lib/api";
-import { CATEGORIES, DISTRICTS } from "@/lib/constants";
+import { BATCH_CATEGORIES, DISTRICTS } from "@/lib/constants";
 import type { BatchPage } from "@/lib/types";
 import { BatchCard } from "./batch-card";
 import { CardSkeletons, EmptyState, ErrorState } from "./states";
@@ -71,7 +71,7 @@ export function BatchBrowser() {
         </form>
         <select aria-label="Category" className="select w-full" value={get("category")} onChange={(e) => go({ category: e.target.value })}>
           <option value="">All categories</option>
-          {CATEGORIES.map((category) => (
+          {BATCH_CATEGORIES.map((category) => (
             <option key={category}>{category}</option>
           ))}
         </select>

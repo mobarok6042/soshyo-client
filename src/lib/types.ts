@@ -16,7 +16,7 @@ export type Review = { _id: string; buyer: string; batchTitle: string; rating: n
 export type BatchStatus = "open" | "dispatched" | "delivered" | "cancelled";
 export type Batch = {
   _id: string;
-  cropId: string;
+  cropId?: string;
   cropName: string;
   category: string;
   title: string;
