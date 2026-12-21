@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/constants";
+import { CROP_TYPES } from "@/lib/constants";
 import { Logo } from "./logo";
 
 const SOCIALS = [
@@ -54,7 +54,7 @@ export function Footer() {
         <nav aria-label="Crop categories">
           <h2 className="mb-3 text-lg font-semibold">Crop categories</h2>
           <ul className="space-y-2">
-            {CATEGORIES.map((category) => (
+            {CROP_TYPES.map((category) => (
               <li key={category}>
                 <Link href={`/batches?category=${encodeURIComponent(category)}`} className="hover:underline">
                   {category}

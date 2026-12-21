@@ -1,9 +1,8 @@
+/** Categories of the admin's crop list. */
 export const CATEGORIES = ["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"] as const;
 
-/** What an operator can choose in the Add a Batch form. Keep in step with batch.model.ts on the server. */
+/** The type of a batch: in the Add a Batch form, the filter and the footer. Keep in step with batch.model.ts on the server. */
 export const CROP_TYPES = ["Rice", "Wheat", "Fruit", "Vegetable", "Spice", "Meat", "Grain", "Other"] as const;
-/** Every category a batch can have, for the filter. */
-export const BATCH_CATEGORIES = [...new Set<string>([...CATEGORIES, ...CROP_TYPES])];
 
 /** The 64 districts of Bangladesh. Keep in step with soshyo-server/src/constants/districts.ts. */
 export const DISTRICTS = [
