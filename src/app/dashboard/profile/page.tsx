@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/dashboard-ui";
 import { Field } from "@/components/field";
 import { GoogleConnection } from "@/components/google-connection";
 import { ImageField } from "@/components/image-field";
+import { PasswordSetup } from "@/components/password-setup";
 import { Avatar } from "@/components/photo";
 import { clearToken } from "@/lib/api";
 import { authClient, useSession } from "@/lib/auth-client";
@@ -38,6 +39,7 @@ export default function ProfilePage() {
         <Suspense>
           <GoogleConnection userId={user.id} />
         </Suspense>
+        <PasswordSetup userId={user.id} email={user.email} />
       </div>
     </>
   );

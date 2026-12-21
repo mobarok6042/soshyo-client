@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { signUp } from "@/lib/auth-client";
-import { DISTRICTS, PHONE_PATTERN } from "@/lib/constants";
+import { DISTRICTS, PASSWORD_HINT, PASSWORD_RULES, PHONE_PATTERN } from "@/lib/constants";
 import { Field } from "./field";
 import { GoogleButton } from "./google-button";
 
@@ -82,19 +82,12 @@ export function RegisterForm() {
             })}
           />
         </Field>
-        <Field label="Password" error={errors.password?.message} hint="At least 6 characters, with an uppercase and a lowercase letter">
+        <Field label="Password" error={errors.password?.message} hint={PASSWORD_HINT}>
           <input
             type="password"
             autoComplete="new-password"
             className="input w-full"
-            {...register("password", {
-              required: "Choose a password",
-              validate: {
-                length: (v) => v.length >= 6 || "Use at least 6 characters",
-                upper: (v) => /[A-Z]/.test(v) || "Add an uppercase letter",
-                lower: (v) => /[a-z]/.test(v) || "Add a lowercase letter",
-              },
-            })}
+            {...register("password", PASSWORD_RULES)}
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">

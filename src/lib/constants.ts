@@ -14,3 +14,14 @@ export const DISTRICTS = [
 ] as const;
 
 export const PHONE_PATTERN = /^(\+?88)?01[3-9]\d{8}$/;
+
+// The server checks the same rules.
+export const PASSWORD_HINT = "At least 6 characters, with an uppercase and a lowercase letter";
+export const PASSWORD_RULES = {
+  required: "Choose a password",
+  validate: {
+    length: (v: string) => v.length >= 6 || "Use at least 6 characters",
+    upper: (v: string) => /[A-Z]/.test(v) || "Add an uppercase letter",
+    lower: (v: string) => /[a-z]/.test(v) || "Add a lowercase letter",
+  },
+};

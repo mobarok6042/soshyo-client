@@ -1,10 +1,10 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { useLoginAccounts } from "@/lib/use-login-accounts";
 
 const ERRORS: Record<string, string> = {
   email_does_not_match: "Choose the Google account that has the same email as your Soshyo account.",
@@ -15,14 +15,7 @@ const ERRORS: Record<string, string> = {
 export function GoogleConnection({ userId }: { userId: string }) {
   const error = useSearchParams().get("error");
   const [isPending, setPending] = useState(false);
-  const accounts = useQuery({
-    queryKey: ["login-accounts", userId],
-    queryFn: async () => {
-      const { data, error: failed } = await authClient.listAccounts();
-      if (failed) throw new Error(failed.message ?? "Could not check your login methods.");
-      return data;
-    },
-  });
+  const accounts = useLoginAccounts(userId);
 
   async function connect() {
     setPending(true);
