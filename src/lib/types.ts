@@ -65,6 +65,8 @@ export type Order = {
   createdAt: string;
 };
 
+export type PaymentMethod = "stripe" | "sslcommerz";
+
 export type Payment = {
   _id: string;
   tranId: string;

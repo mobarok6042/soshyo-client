@@ -9,7 +9,7 @@ const SECTIONS = [
     body: [
       "Your account: name, email, account type, and the phone, district, address, farm name and photo you choose to add.",
       "If you continue with Google, we receive your name, email address and profile photo. We do not get access to your Gmail, contacts, files or Google password.",
-      "Your orders: quantity, delivery address, phone number, amount and payment result. Card and mobile banking details are entered on the SSLCommerz page and never reach Soshyo.",
+      "Your orders: quantity, delivery address, phone number, amount and payment result. Card and mobile banking details are entered on the Stripe or SSLCommerz page and never reach Soshyo.",
       "Login sessions, including the IP address and browser used, to keep accounts secure.",
     ],
   },
@@ -26,7 +26,7 @@ const SECTIONS = [
       "The farmer group you order from sees your name, phone number and delivery address for that order.",
       "If you review a delivered order, your first name, rating and review are public.",
       "Soshyo admins can see accounts and payment records.",
-      "SSLCommerz receives the contact and order details needed to take a payment.",
+      "Stripe or SSLCommerz, whichever you choose, receives the contact and order details needed to take a payment.",
       "Messages to the AI assistant are processed by Google Gemini, so please do not share private details there.",
       "Our data is stored with MongoDB Atlas and the website runs on Vercel.",
     ],

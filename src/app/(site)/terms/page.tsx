@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Terms of Service" };
 const SECTIONS = [
   {
     title: "Test mode",
-    body: ["Soshyo is a demonstration website. Payments run in the SSLCommerz test mode, so no real money is taken and no produce is delivered."],
+    body: ["Soshyo is a demonstration website. Payments run in the test modes of Stripe and SSLCommerz, so no real money is taken and no produce is delivered."],
   },
   {
     title: "Your account",

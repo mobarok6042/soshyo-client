@@ -4,7 +4,7 @@ import { Reveal } from "./reveal";
 const STEPS = [
   { Icon: Wheat, title: "Choose a Harvest", text: "Browse batches that are still growing, with the farm, district and harvest date on each one." },
   { Icon: Scale, title: "Pre-order in kg", text: "Order as many kilos as you need, from the farm's minimum up to what is left." },
-  { Icon: CreditCard, title: "Pay Securely", text: "Pay by card or mobile banking through SSLCommerz. Your kilos are reserved once the payment is confirmed." },
+  { Icon: CreditCard, title: "Pay Securely", text: "Pay by card with Stripe, or by card or mobile banking with SSLCommerz. Your kilos are reserved once the payment is confirmed." },
   { Icon: Truck, title: "Get It Delivered After Harvest", text: "The farm picks, packs and sends it. You follow every step from your dashboard." },
 ];
 

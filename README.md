@@ -21,7 +21,7 @@ Operator and User password: `Soshyo-9072e682ce51`
 
 - Email and Google login, with three roles: User, Operator and Admin.
 - Search, filters, sorting and pagination on the harvest page, all done on the server and kept in the URL.
-- Pre-orders by the kilo with a live price summary, paid through the SSLCommerz sandbox.
+- Pre-orders by the kilo with a live price summary, paid through Stripe (test mode) or the SSLCommerz sandbox. The Stripe test card is `4242 4242 4242 4242` with any future date and any CVC.
 - Dashboards for buyers (orders, payments), operators (batches, buyers, status updates) and admins (crops, users, transactions, revenue chart).
 - Ratings and reviews for delivered orders, with each farm's average on its batch cards.
 - PDF invoices for paid orders.

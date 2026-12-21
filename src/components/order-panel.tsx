@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -8,12 +9,17 @@ import { api, errorMessage } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { DISTRICTS, PHONE_PATTERN } from "@/lib/constants";
 import { closedReason, formatKg, formatMoney } from "@/lib/format";
-import type { Batch } from "@/lib/types";
+import type { Batch, PaymentMethod } from "@/lib/types";
 import { Modal } from "./confirm-dialog";
 import { Field } from "./field";
 
 type Buyer = { name: string; email: string; phone?: string | null; district?: string | null; address?: string | null };
 type Values = { buyerPhone: string; deliveryDistrict: string; deliveryAddress: string; quantityKg: number };
+
+const METHODS: Record<PaymentMethod, { name: string; text: string }> = {
+  stripe: { name: "Stripe", text: "Card" },
+  sslcommerz: { name: "SSLCommerz", text: "Card, bKash, Nagad" },
+};
 
 export function OrderPanel({ batch }: { batch: Batch }) {
   const { data, isPending } = useSession();
@@ -77,13 +83,22 @@ function OrderForm({ batch, buyer }: { batch: Batch; buyer: Buyer }) {
       quantityKg: Math.min(batch.minOrderKg, batch.availableKg),
     },
   });
+  const { data: methods, error: methodsError } = useQuery({
+    queryKey: ["payment-methods"],
+    queryFn: () => api<PaymentMethod[]>("/payment/methods"),
+  });
+  const [chosen, setChosen] = useState<PaymentMethod>();
+  const method = chosen ?? methods?.[0];
   const quantity = useWatch({ control, name: "quantityKg" });
   const kg = Number.isFinite(quantity) && quantity > 0 ? quantity : 0;
   const total = kg * batch.pricePerKg + batch.deliveryCharge;
 
   async function onSubmit(values: Values) {
     try {
-      const { url } = await api<{ url: string }>("/orders", { method: "POST", body: { ...values, batchId: batch._id } });
+      const { url } = await api<{ url: string }>("/orders", {
+        method: "POST",
+        body: { ...values, batchId: batch._id, paymentMethod: method },
+      });
       toast.success("Opening the payment page");
       window.location.assign(url);
     } catch (error) {
@@ -165,8 +180,37 @@ function OrderForm({ batch, buyer }: { batch: Batch; buyer: Buyer }) {
           <dd>{formatMoney(total)}</dd>
         </div>
       </dl>
-      <button type="submit" className="btn btn-secondary w-full" disabled={isSubmitting}>
-        {isSubmitting && <span className="loading loading-spinner loading-sm" />} Pay {formatMoney(total)} with SSLCommerz
+      {methods && methods.length > 1 && (
+        <fieldset>
+          <legend className="mb-2 font-medium">Pay with</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {methods.map((key) => (
+              <label
+                key={key}
+                className="flex cursor-pointer items-center gap-3 rounded-field border border-base-300 p-3 has-checked:border-primary has-checked:bg-base-200"
+              >
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  className="radio radio-primary radio-sm"
+                  checked={method === key}
+                  onChange={() => setChosen(key)}
+                />
+                <span>
+                  <span className="block font-semibold">{METHODS[key].name}</span>
+                  <span className="block text-sm">{METHODS[key].text}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {(methodsError || methods?.length === 0) && (
+        <p className="text-error">Online payment is not available right now. Please try again later.</p>
+      )}
+      <button type="submit" className="btn btn-secondary w-full" disabled={isSubmitting || !method}>
+        {isSubmitting && <span className="loading loading-spinner loading-sm" />} Pay {formatMoney(total)}
+        {method && ` with ${METHODS[method].name}`}
       </button>
     </form>
   );
