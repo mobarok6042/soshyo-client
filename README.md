@@ -9,7 +9,7 @@ Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reser
 
 | Role | Email |
 | --- | --- |
-| Admin | `admin@soshyo.test` |
+| Admin | `mhossen.dev@gmail.com` |
 | Operator (verified) | `operator@soshyo.test` |
 | User | `user@soshyo.test` |
 
