@@ -38,7 +38,7 @@ export default function BatchOrdersPage() {
               { label: "Revenue", value: summary && formatMoney(summary.revenue), Icon: Banknote },
             ]}
           />
-          <h2 className="mb-4 mt-8 text-2xl font-semibold">Buyers</h2>
+          <h2 className="mb-4 mt-8 text-2xl font-medium">Buyers</h2>
           {!data ? (
             <TableSkeleton />
           ) : data.orders.length === 0 ? (

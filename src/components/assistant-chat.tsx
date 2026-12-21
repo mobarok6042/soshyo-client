@@ -109,7 +109,7 @@ export function AssistantChat() {
         <div ref={endRef} />
       </div>
       <form
-        className="flex gap-2 border-t border-base-300 bg-base-100 p-3"
+        className="flex gap-2 border-t border-base-300 bg-base-100 p-3 max-lg:pr-16" // the theme button floats over this corner on small screens
         onSubmit={(event: FormEvent) => {
           event.preventDefault();
           send(draft);

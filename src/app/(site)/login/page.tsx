@@ -12,7 +12,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-box border border-base-300 bg-base-100 p-6 sm:p-8">
         <Suspense fallback={<PageLoader />}>
           <GuestOnly>
-            <h1 className="mb-6 text-3xl font-bold">Login to Soshyo</h1>
+            <h1 className="mb-6 text-4xl font-medium">Login to Soshyo</h1>
             <LoginForm />
           </GuestOnly>
         </Suspense>

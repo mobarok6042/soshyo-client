@@ -7,7 +7,7 @@ export function NotFoundView() {
         <circle cx="255" cy="45" r="22" fill="#f4a51c" />
         <path d="M0 130c60-22 110-22 160-8s110 12 160-6v74H0Z" fill="#d9ecc8" />
         <path d="M0 155c70-16 130-12 180-4s100 6 140-4v43H0Z" fill="#1c5a3a" />
-        <g stroke="#123524" strokeWidth="6" strokeLinecap="round">
+        <g stroke="#8a5a00" strokeWidth="6" strokeLinecap="round">
           <path d="M150 165V70M105 95h90" />
         </g>
         <path d="M118 88h64l8 48h-80Z" fill="#b5341f" />
@@ -19,7 +19,7 @@ export function NotFoundView() {
           <path d="M40 172v-16M48 174v-12M230 172v-16M238 174v-12M285 170v-14M85 176v-12" />
         </g>
       </svg>
-      <h1 className="text-4xl font-bold">Nothing growing here</h1>
+      <h1 className="text-4xl font-medium">Nothing growing here</h1>
       <p className="max-w-md text-lg">This page does not exist, or the harvest has already been cleared away.</p>
       <Link href="/" className="btn btn-primary">
         Back to Home

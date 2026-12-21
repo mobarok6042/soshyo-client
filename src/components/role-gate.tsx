@@ -35,7 +35,7 @@ export function RoleGate({ role, children }: { role?: Role; children: ReactNode 
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
         <ShieldX className="size-12 text-error" aria-hidden />
-        <h1 className="text-3xl font-bold">Forbidden</h1>
+        <h1 className="text-4xl font-medium">Forbidden</h1>
         <p>This page belongs to a different type of account.</p>
         <Link href={dashboardPath(data.user.role)} className="btn btn-primary">
           Go to my dashboard

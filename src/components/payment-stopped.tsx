@@ -18,7 +18,7 @@ export function PaymentStopped({ title }: { title: string }) {
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-box border border-base-300 bg-base-100 p-8 text-center">
       <CircleX className="size-12 text-error" aria-hidden />
-      <h1 className="text-3xl font-bold">{isUnconfirmed ? "We could not confirm this payment" : title}</h1>
+      <h1 className="text-4xl font-medium">{isUnconfirmed ? "We could not confirm this payment" : title}</h1>
       <p className="text-lg">
         {isUnconfirmed
           ? "Check My Orders before you pay again. If money left your account, contact us with the transaction ID below."

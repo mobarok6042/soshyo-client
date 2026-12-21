@@ -33,7 +33,7 @@ export function GoogleConnection({ userId }: { userId: string }) {
   const isConnected = accounts.data?.some((account) => account.providerId === "google");
   return (
     <section className="mt-8 border-t border-base-300 pt-6">
-      <h2 className="text-xl font-semibold">Login with Google</h2>
+      <h2 className="text-xl font-medium">Login with Google</h2>
       {error && !isConnected && (
         <p role="alert" className="mt-3 rounded-field bg-error/10 p-3 text-error">
           {ERRORS[error] ?? "Google was not connected. Please try again."}

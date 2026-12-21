@@ -32,7 +32,7 @@ export default function AdminOverview() {
         ]}
       />
       <section className="mt-6 rounded-box border border-base-300 bg-base-100 p-5">
-        <h2 className="mb-4 text-xl font-semibold">Revenue by crop category</h2>
+        <h2 className="mb-4 text-xl font-medium">Revenue by crop category</h2>
         {!data ? (
           <div className="skeleton h-72 w-full" />
         ) : data.revenueByCategory.length === 0 ? (
@@ -44,7 +44,7 @@ export default function AdminOverview() {
                 <CartesianGrid horizontal={false} stroke="var(--color-base-300)" />
                 <XAxis type="number" tickFormatter={formatMoney} stroke="var(--color-base-content)" tickLine={false} axisLine={false} tickCount={4} />
                 <YAxis type="category" dataKey="category" width={110} stroke="var(--color-base-content)" tickLine={false} axisLine={false} />
-                <Tooltip cursor={{ fill: "var(--color-base-200)" }} formatter={(value) => [formatMoney(Number(value)), "Revenue"]} />
+                <Tooltip contentStyle={{ background: "var(--color-base-100)", borderColor: "var(--color-base-300)", borderRadius: "var(--radius-field)" }} itemStyle={{ color: "var(--color-base-content)" }} cursor={{ fill: "var(--color-base-200)" }} formatter={(value) => [formatMoney(Number(value)), "Revenue"]} />
                 <Bar dataKey="revenue" fill="var(--color-primary)" radius={[0, 4, 4, 0]} maxBarSize={32}>
                   <LabelList dataKey="revenue" position="right" formatter={(value) => formatMoney(Number(value))} fill="var(--color-base-content)" />
                 </Bar>

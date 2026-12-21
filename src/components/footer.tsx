@@ -24,14 +24,14 @@ const SOCIALS = [
 export function Footer() {
   return (
     <footer className="mt-auto bg-neutral text-neutral-content">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo tone="light" />
           <p>The harvest, straight from the farmer who grew it.</p>
           <ul className="flex gap-2">
             {SOCIALS.map(({ label, href, path }) => (
               <li key={label}>
-                <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-field bg-white/10 hover:bg-white/20">
+                <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex size-10 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white/15">
                   <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden>
                     <path d={path} />
                   </svg>
@@ -41,7 +41,7 @@ export function Footer() {
           </ul>
         </div>
         <nav aria-label="Quick links">
-          <h2 className="mb-3 text-lg font-semibold">Quick links</h2>
+          <h2 className="mb-3 text-lg font-medium">Quick links</h2>
           <ul className="space-y-2">
             <li><Link href="/batches" className="hover:underline">Harvest Batches</Link></li>
             <li><Link href="/assistant" className="hover:underline">AI Assistant</Link></li>
@@ -52,7 +52,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Crop categories">
-          <h2 className="mb-3 text-lg font-semibold">Crop categories</h2>
+          <h2 className="mb-3 text-lg font-medium">Crop categories</h2>
           <ul className="space-y-2">
             {CROP_TYPES.map((category) => (
               <li key={category}>
@@ -64,7 +64,7 @@ export function Footer() {
           </ul>
         </nav>
         <div>
-          <h2 className="mb-3 text-lg font-semibold">Contact</h2>
+          <h2 className="mb-3 text-lg font-medium">Contact</h2>
           <ul className="space-y-2">
             <li className="flex gap-2"><Mail className="mt-1 size-4 shrink-0" aria-hidden /> hello@soshyo.example</li>
             <li className="flex gap-2"><Phone className="mt-1 size-4 shrink-0" aria-hidden /> +880 1700 000000</li>
@@ -72,7 +72,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/15 px-4 py-5 text-center text-sm">© 2026 Soshyo. All rights reserved.</p>
+      <p className="border-t border-white/15 px-4 py-5 pb-20 text-center text-sm sm:pb-5">© 2026 Soshyo. All rights reserved.</p>
     </footer>
   );
 }

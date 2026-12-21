@@ -61,7 +61,7 @@ export function PaymentSuccess() {
       ) : (
         <CircleCheck className="size-12 text-success" aria-hidden />
       )}
-      <h1 className="mt-4 text-3xl font-bold">
+      <h1 className="mt-4 text-4xl font-medium">
         {isRefund ? "Sold out, refund pending" : isPaid ? "Your harvest is reserved" : "Payment is being checked"}
       </h1>
       <p className="mt-2 text-lg">

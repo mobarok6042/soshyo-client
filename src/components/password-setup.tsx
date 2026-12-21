@@ -29,7 +29,7 @@ export function PasswordSetup({ userId, email }: { userId: string; email: string
 
   return (
     <section className="mt-8 border-t border-base-300 pt-6">
-      <h2 className="text-xl font-semibold">Set a password</h2>
+      <h2 className="text-xl font-medium">Set a password</h2>
       <p className="mt-2">You registered with Google. Add a password to also log in with your email.</p>
       <form onSubmit={handleSubmit(onSubmit)} className="mt-4 space-y-4" noValidate>
         {/* Tells password managers which account the new password belongs to. */}

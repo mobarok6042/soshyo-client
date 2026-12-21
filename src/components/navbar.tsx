@@ -32,7 +32,7 @@ export function Navbar() {
       <Link
         href={href}
         aria-current={isActive(href) ? "page" : undefined}
-        className={`block rounded-field px-3 py-2 font-medium hover:bg-base-200 ${isActive(href) ? "bg-accent text-accent-content" : ""}`}
+        className={`relative block px-3 py-2 font-medium transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary after:transition-transform after:duration-300 hover:text-primary hover:after:scale-x-100 max-lg:after:hidden ${isActive(href) ? "text-primary after:scale-x-100 max-lg:bg-accent max-lg:text-accent-content" : "after:scale-x-0"}`}
       >
         {label}
       </Link>
@@ -40,8 +40,8 @@ export function Navbar() {
   ));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
+    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100/85 backdrop-blur-md">
+      <nav className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
         <Logo />
         <ul className="hidden items-center gap-1 lg:flex">{links}</ul>
         <div className="flex items-center gap-2">

@@ -12,7 +12,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-lg rounded-box border border-base-300 bg-base-100 p-6 sm:p-8">
         <Suspense fallback={<PageLoader />}>
           <GuestOnly>
-            <h1 className="mb-6 text-3xl font-bold">Create your account</h1>
+            <h1 className="mb-6 text-4xl font-medium">Create your account</h1>
             <RegisterForm />
           </GuestOnly>
         </Suspense>

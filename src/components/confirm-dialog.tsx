@@ -23,7 +23,7 @@ export function Modal({ title, onClose, children, wide }: Props) {
       }}
     >
       <div className={`modal-box ${wide ? "sm:max-w-3xl" : ""}`}>
-        <h3 className="mb-4 text-2xl font-semibold">{title}</h3>
+        <h3 className="mb-4 text-2xl font-medium">{title}</h3>
         {children}
       </div>
       <button type="button" className="modal-backdrop" onClick={onClose} aria-label="Close" />

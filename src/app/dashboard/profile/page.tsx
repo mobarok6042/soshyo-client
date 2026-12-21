@@ -30,7 +30,7 @@ export default function ProfilePage() {
         <div className="mb-8 flex flex-wrap items-center gap-4">
           <Avatar name={user.name} image={user.image} size="size-20 text-3xl" />
           <div>
-            <p className="font-display text-2xl font-bold">{user.name}</p>
+            <p className="font-display text-2xl font-medium">{user.name}</p>
             <p>{ROLE_LABELS[user.role as Role]}</p>
             {user.role === "operator" && <StatusBadge status={user.isVerified ? "verified" : "waiting"} />}
           </div>

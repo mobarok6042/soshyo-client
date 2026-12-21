@@ -12,16 +12,16 @@ export function HowItWorks() {
   return (
     <section className="bg-base-200">
       <div className="section">
-        <h2 className="section-title mb-10">How Soshyo works</h2>
+        <h2 className="section-title mb-12">How Soshyo works</h2>
         <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ Icon, title, text }, i) => (
             <li key={title}>
               <Reveal delay={i * 0.08}>
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-primary font-display text-xl font-bold text-primary-content">{i + 1}</span>
-                  <Icon className="size-7 text-primary" aria-hidden />
+                <div className="mb-5 flex items-end justify-between border-b border-base-300 pb-4">
+                  <span className="font-display text-5xl leading-none text-primary">{i + 1}</span>
+                  <Icon className="size-7 text-secondary" strokeWidth={1.5} aria-hidden />
                 </div>
-                <h3 className="text-xl font-semibold">{title}</h3>
+                <h3 className="text-2xl font-medium">{title}</h3>
                 <p className="mt-2">{text}</p>
               </Reveal>
             </li>

@@ -34,7 +34,7 @@ Operator and User password: `Soshyo-9072e682ce51`
 
 ## Built with
 
-Next.js, React, TypeScript, Tailwind CSS, daisyUI, BetterAuth, TanStack Query, React Hook Form, Motion, Recharts, jsPDF, Sonner and Lucide icons.
+Next.js, React, TypeScript, Tailwind CSS, daisyUI, BetterAuth, TanStack Query, React Hook Form, Motion, Lenis, Recharts, jsPDF, Sonner and Lucide icons.
 
 ## Run it
 

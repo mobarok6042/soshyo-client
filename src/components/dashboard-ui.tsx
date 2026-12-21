@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="text-4xl font-medium">{title}</h1>
       {children}
     </div>
   );
@@ -14,11 +14,11 @@ export function StatCards({ items }: { items: { label: string; value?: string; n
   return (
     <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {items.map(({ label, value, note, Icon }) => (
-        <div key={label} className="rounded-box border border-base-300 bg-base-100 p-5">
+        <div key={label} className="rounded-box border border-base-300 bg-base-100 p-5 transition-colors hover:border-primary/40">
           <dt className="flex items-center justify-between gap-2 font-medium">
             {label} <Icon className="size-5 text-primary" aria-hidden />
           </dt>
-          <dd className="mt-2 font-display text-3xl font-bold">
+          <dd className="mt-2 font-display text-4xl font-medium">
             {value ?? <span className="skeleton inline-block h-8 w-24 align-middle" />}
             {note && <span className="mt-1 block font-sans text-sm font-normal">{note}</span>}
           </dd>

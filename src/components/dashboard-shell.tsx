@@ -8,6 +8,7 @@ import { useSession } from "@/lib/auth-client";
 import { dashboardPath, ROLE_LABELS } from "@/lib/navigation";
 import type { Role } from "@/lib/types";
 import { Logo } from "./logo";
+import { PageFade } from "./page-fade";
 import { Avatar } from "./photo";
 import { useLogout } from "./use-logout";
 
@@ -46,7 +47,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const isActive = (href: string) => (href === dashboardPath(role) ? pathname === href : pathname.startsWith(href));
   const items: Item[] = [...MENUS[role], { href: "/dashboard/profile", label: "Profile", Icon: UserRound }];
   const hidden = isCollapsed ? "lg:sr-only" : "";
-  const row = `flex w-full items-center gap-3 rounded-field px-3 py-2.5 font-medium hover:bg-white/10 ${isCollapsed ? "lg:justify-center" : ""}`;
+  const row = `flex w-full items-center gap-3 rounded-field px-3 py-2.5 font-medium transition-colors hover:bg-white/10 ${isCollapsed ? "lg:justify-center" : ""}`;
 
   return (
     <div className="flex min-h-dvh w-full bg-base-200">
@@ -82,7 +83,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </ul>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-base-300 bg-base-100 px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-base-300 bg-base-100/85 px-4 backdrop-blur-md sm:px-6">
           <button type="button" className="btn btn-square btn-ghost lg:hidden" aria-label="Open menu" onClick={() => setOpenOn(pathname)}>
             <Menu />
           </button>
@@ -100,7 +101,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <Avatar name={data.user.name} image={data.user.image} />
           </Link>
         </header>
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        {/* The space at the bottom keeps the theme button off the last row of a table. */}
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-24">
+          <PageFade>{children}</PageFade>
+        </main>
       </div>
     </div>
   );
