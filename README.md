@@ -13,6 +13,8 @@ Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reser
 | Operator (verified) | `operator@soshyo.test` |
 | User | `user@soshyo.test` |
 
+Admin password: `pJ7kHqVtKfwht9J`
+
 ## Features
 
 - Email and Google login, with three roles: User, Operator and Admin.
