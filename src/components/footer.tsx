@@ -66,9 +66,9 @@ export function Footer() {
         <div>
           <h2 className="mb-3 text-lg font-medium">Contact</h2>
           <ul className="space-y-2">
-            <li className="flex gap-2"><Mail className="mt-1 size-4 shrink-0" aria-hidden /> hello@soshyo.example</li>
-            <li className="flex gap-2"><Phone className="mt-1 size-4 shrink-0" aria-hidden /> +880 1700 000000</li>
-            <li className="flex gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden /> Dhaka, Bangladesh</li>
+            <li className="flex gap-2"><Mail className="mt-1 size-4 shrink-0" aria-hidden /> <a href="mailto:mhossen.dev@gmail.com" className="break-all hover:underline">mhossen.dev@gmail.com</a></li>
+            <li className="flex gap-2"><Phone className="mt-1 size-4 shrink-0" aria-hidden /> <a href="tel:+8801610102698" className="hover:underline">01610102698</a></li>
+            <li className="flex gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden /> Sirajgonj, Bangladesh</li>
           </ul>
         </div>
       </div>
