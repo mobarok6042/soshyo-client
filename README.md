@@ -5,18 +5,6 @@ Soshyo is a farm-to-home harvest pre-order platform for Bangladesh. Buyers reser
 - Live site: https://soshyo-client.vercel.app
 - Server code: https://github.com/mobarok6042/soshyo-server
 
-## Demo accounts
-
-| Role | Email |
-| --- | --- |
-| Admin | `mhossen.dev@gmail.com` |
-| Operator (verified) | `operator@soshyo.test` |
-| User | `user@soshyo.test` |
-
-Admin password: `pJ7kHqVtKfwht9J`
-
-Operator and User password: `Soshyo-9072e682ce51`
-
 ## Features
 
 - Email and Google login, with three roles: User, Operator and Admin.
